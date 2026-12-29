@@ -40,13 +40,16 @@ def main():
     parser.add_argument("--no-symbols", action="store_true", help="exclude symbols")
     args = parser.parse_args()
 
-    for _ in range(args.count):
-        print(generate_password(
-            length=args.length,
-            use_upper=not args.no_upper,
-            use_digits=not args.no_digits,
-            use_symbols=not args.no_symbols,
-        ))
+    try:
+        for _ in range(args.count):
+            print(generate_password(
+                length=args.length,
+                use_upper=not args.no_upper,
+                use_digits=not args.no_digits,
+                use_symbols=not args.no_symbols,
+            ))
+    except ValueError as exc:
+        parser.error(str(exc))
 
 
 if __name__ == "__main__":
